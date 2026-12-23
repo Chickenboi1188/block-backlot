@@ -1,0 +1,29 @@
+name: I want to build something
+description: Say what you will build, so nobody else starts on the same place.
+title: "I will build: "
+labels: ["claimed"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of place is it?
+      options:
+        - A lot in the town
+        - A part of a big world
+        - My own world
+        - Something else (props, poses, cameras)
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Which lot or place do you want?
+      description: The README and "python build.py --free" show what is free. Leave this empty for your own world.
+      placeholder: Hill 3, or north_shore in lantern_deep
+  - type: textarea
+    id: idea
+    attributes:
+      label: What will you build?
+      description: One or two sentences is enough.
+    validations:
+      required: true

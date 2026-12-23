@@ -1,0 +1,22 @@
+# Runs on every change people send in: does everything still build, and is every Lua file free of typos?
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look for typos in the Lua files
+        run: |
+          curl -sSfL -o /tmp/luau.zip https://github.com/luau-lang/luau/releases/latest/download/luau-ubuntu.zip
+          unzip -q /tmp/luau.zip -d /tmp/luau
+          for f in $(find src -name '*.lua'); do /tmp/luau/luau-compile --null "$f" || exit 1; done
+      - name: Build every scene
+        run: |
+          python3 build.py --free
+          for f in src/scenes/*.lua; do python3 build.py "$(basename "$f" .lua)"; done

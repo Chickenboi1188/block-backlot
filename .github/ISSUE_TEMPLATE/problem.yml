@@ -1,0 +1,11 @@
+name: Something is broken
+description: Tell us what went wrong.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+      description: Copy the red or orange text from the Output window in Roblox Studio if there is any.
+    validations:
+      required: true
